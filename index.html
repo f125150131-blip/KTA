@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>KARACHI THEFT AUTO — 2D</title>
+<meta name="theme-color" content="#12161a" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Karachi Theft Auto" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="game">
+  <canvas id="cv"></canvas>
+
+  <div id="hud">
+    <div id="hud-left">
+      <div id="money">$0</div>
+      <div class="bars">
+        <div class="bar-wrap"><div id="hp-bar"></div></div>
+        <div id="stars"></div>
+      </div>
+      <div class="p2row" id="p2row"><span class="p2tag">P2</span>
+        <div class="bar-wrap small"><div id="hp2-bar"></div></div>
+      </div>
+    </div>
+
+    <div id="objective">
+      <div id="obj-title">KARACHI THEFT AUTO</div>
+      <div id="obj-text">Gaadi dhoondho, city ghoomo, missions karo.</div>
+      <div id="obj-timer"></div>
+    </div>
+
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div id="dist-label"></div>
+    </div>
+
+    <div id="azan-timer"></div>
+    <div id="hint"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="touch" aria-hidden="true">
+    <div id="stick-zone">
+      <div id="stick-base"><div id="stick-knob"></div></div>
+    </div>
+    <div id="touch-btns">
+      <button id="btn-car" class="tbtn" type="button">CAR</button>
+      <button id="btn-fire" class="tbtn" type="button">FIRE</button>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="panel">
+      <div class="logo-wrap"><img class="logo" src="assets/logo.webp" alt="KARACHI THEFT AUTO" /></div>
+      <p class="sub">2-player co-op crime saga — 10 missions, cars + bikes</p>
+      <div class="keys">
+        <div class="kb"><b>1 / 2</b> player chuno &nbsp; — &nbsp; dono keys chalte hain</div>
+        <div class="kb"><b>WASD</b> ya <b>ARROWS</b> chalo &nbsp; <b>SPACE</b> ya <b>/</b> goli</div>
+        <div class="kb"><b>E</b> ya <b>.</b> gaadi &nbsp; <b>SHIFT</b> sprint &nbsp; mouse aim</div>
+        <div class="kb"><b>P</b> 2 player on/off &nbsp; <b>ESC</b> pause</div>
+        <div><b>TOUCH</b> stick chalao &nbsp; <b>FIRE</b> goli &nbsp; <b>CAR</b> gaadi</div>
+      </div>
+      <div class="pickwrap">
+        <div class="pickrow" id="pick1"><span class="picklabel">PLAYER 1</span><div class="picklist" id="list1"></div></div>
+        <div class="pickrow" id="pick2"><span class="picklabel">PLAYER 2</span><div class="picklist" id="list2"></div></div>
+      </div>
+      <button id="btn-start">START GAME</button>
+      <button id="btn-coop" class="ghost">2 PLAYER: ON</button>
+      <button id="btn-azan" class="ghost">AZAN: ON</button>
+      <button id="btn-install" class="ghost" hidden>INSTALL APP</button>
+      <p class="tip">Moto City showroom se bike lo — ya koi bhi gaadi utha lo. (P dabao mode badalne ke liye)</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <button id="btn-resume">RESUME</button>
+    </div>
+  </div>
+
+  <div id="dead" class="screen hidden">
+    <div class="panel">
+      <h1>WASTED</h1>
+      <p class="sub">Hospital se wapas aaye...</p>
+      <button id="btn-retry">RESPAWN</button>
+    </div>
+  </div>
+
+  <div id="win" class="screen hidden">
+    <div class="panel">
+      <h1>MISSION<span>COMPLETE</span></h1>
+      <p class="sub">Dowfall City tumhari hai. Sab missions clear.</p>
+      <button id="btn-win">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/game.js"></script>
+<script src="js/touch.js"></script>
+</body>
+</html>
